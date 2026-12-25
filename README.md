@@ -15,7 +15,7 @@ Knox warranty bit stays `0`. Root is gone after a reboot.
 | Firmware | `G988BXXSNHYB1` (Android 13, One UI 5.1, SPL 2025-03-01) |
 | Kernel | `4.19.87-27102101` (clang 8.0.8), arm64 VA39, 4K pages |
 | Result | `uid=0(root)` via init (context `u:r:qti_init_shell:s0`) |
-| Reproducibility | 2/2 consecutive clean runs on device (2026-12-24) |
+| Reproducibility | 2/2 consecutive clean runs on device (2026-12-24), diag31 build (preload sha256 `72deacc1...`); this source is the same chain plus later diagnostic stages |
 | Persistence | none (memory only, reboot clears it) |
 | Knox / warranty bit | untouched (`ro.boot.warranty_bit = 0`) |
 | Bootloader | stays locked (`ro.boot.flash.locked = 1`) |
