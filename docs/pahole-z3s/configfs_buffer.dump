@@ -1,0 +1,32 @@
+struct configfs_buffer {
+	size_t                     count;                /*     0     8 */
+	loff_t                     pos;                  /*     8     8 */
+	char *                     page;                 /*    16     8 */
+	struct configfs_item_operations * ops;           /*    24     8 */
+	struct mutex               mutex;                /*    32    48 */
+	/* --- cacheline 1 boundary (64 bytes) was 16 bytes ago --- */
+	int                        needs_read_fill;      /*    80     4 */
+	bool                       read_in_progress;     /*    84     1 */
+	bool                       write_in_progress;    /*    85     1 */
+
+	/* XXX 2 bytes hole, try to pack */
+
+	char *                     bin_buffer;           /*    88     8 */
+	int                        bin_buffer_size;      /*    96     4 */
+	int                        cb_max_size;          /*   100     4 */
+	struct config_item *       item;                 /*   104     8 */
+	struct module *            owner;                /*   112     8 */
+	union {
+		struct configfs_attribute * attr;        /*   120     8 */
+		struct configfs_bin_attribute * bin_attr; /*   120     8 */
+	};                                               /*   120     8 */
+	union {
+		struct configfs_attribute * attr;                /*     0     8 */
+		struct configfs_bin_attribute * bin_attr;        /*     0     8 */
+	};
+
+
+	/* size: 128, cachelines: 2, members: 14 */
+	/* sum members: 126, holes: 1, sum holes: 2 */
+};
+

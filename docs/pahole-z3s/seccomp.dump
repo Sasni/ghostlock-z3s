@@ -1,0 +1,9 @@
+struct seccomp {
+	int                        mode;                 /*     0     4 */
+	atomic_t                   filter_count;         /*     4     4 */
+	struct seccomp_filter *    filter;               /*     8     8 */
+
+	/* size: 16, cachelines: 1, members: 3 */
+	/* last cacheline: 16 bytes */
+};
+

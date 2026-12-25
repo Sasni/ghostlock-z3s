@@ -1,0 +1,148 @@
+struct mm_struct {
+	struct {
+		struct vm_area_struct * mmap;            /*     0     8 */
+		struct rb_root     mm_rb;                /*     8     8 */
+		rwlock_t           mm_rb_lock;           /*    16     8 */
+		u64                vmacache_seqnum;      /*    24     8 */
+		unsigned long      (*get_unmapped_area)(struct file *, unsigned long, unsigned long, unsigned long, unsigned long); /*    32     8 */
+		unsigned long      mmap_base;            /*    40     8 */
+		unsigned long      mmap_legacy_base;     /*    48     8 */
+		unsigned long      task_size;            /*    56     8 */
+		/* --- cacheline 1 boundary (64 bytes) --- */
+		unsigned long      highest_vm_end;       /*    64     8 */
+		pgd_t *            pgd;                  /*    72     8 */
+		atomic_t           mm_users;             /*    80     4 */
+		atomic_t           mm_count;             /*    84     4 */
+		atomic_long_t      pgtables_bytes;       /*    88     8 */
+		int                map_count;            /*    96     4 */
+		spinlock_t         page_table_lock;      /*   100     4 */
+		struct rw_semaphore mmap_sem;            /*   104    56 */
+		/* --- cacheline 2 boundary (128 bytes) was 32 bytes ago --- */
+		struct list_head   mmlist;               /*   160    16 */
+		unsigned long      hiwater_rss;          /*   176     8 */
+		unsigned long      hiwater_vm;           /*   184     8 */
+		/* --- cacheline 3 boundary (192 bytes) --- */
+		unsigned long      total_vm;             /*   192     8 */
+		unsigned long      locked_vm;            /*   200     8 */
+		unsigned long      pinned_vm;            /*   208     8 */
+		unsigned long      data_vm;              /*   216     8 */
+		unsigned long      exec_vm;              /*   224     8 */
+		unsigned long      stack_vm;             /*   232     8 */
+		unsigned long      def_flags;            /*   240     8 */
+		spinlock_t         arg_lock;             /*   248     4 */
+
+		/* XXX 4 bytes hole, try to pack */
+
+		/* --- cacheline 4 boundary (256 bytes) --- */
+		unsigned long      start_code;           /*   256     8 */
+		unsigned long      end_code;             /*   264     8 */
+		unsigned long      start_data;           /*   272     8 */
+		unsigned long      end_data;             /*   280     8 */
+		unsigned long      start_brk;            /*   288     8 */
+		unsigned long      brk;                  /*   296     8 */
+		unsigned long      start_stack;          /*   304     8 */
+		unsigned long      arg_start;            /*   312     8 */
+		/* --- cacheline 5 boundary (320 bytes) --- */
+		unsigned long      arg_end;              /*   320     8 */
+		unsigned long      env_start;            /*   328     8 */
+		unsigned long      env_end;              /*   336     8 */
+		unsigned long      saved_auxv[46];       /*   344   368 */
+		/* --- cacheline 11 boundary (704 bytes) was 8 bytes ago --- */
+		struct mm_rss_stat rss_stat;             /*   712    32 */
+		struct linux_binfmt * binfmt;            /*   744     8 */
+		mm_context_t       context;              /*   752    24 */
+		/* --- cacheline 12 boundary (768 bytes) was 8 bytes ago --- */
+		unsigned long      flags;                /*   776     8 */
+		struct core_state * core_state;          /*   784     8 */
+		atomic_t           membarrier_state;     /*   792     4 */
+		spinlock_t         ioctx_lock;           /*   796     4 */
+		struct kioctx_table * ioctx_table;       /*   800     8 */
+		struct task_struct * owner;              /*   808     8 */
+		struct user_namespace * user_ns;         /*   816     8 */
+		struct file *      exe_file;             /*   824     8 */
+		/* --- cacheline 13 boundary (832 bytes) --- */
+		pgtable_t          pmd_huge_pte;         /*   832     8 */
+		atomic_t           tlb_flush_pending;    /*   840     4 */
+
+		/* XXX 4 bytes hole, try to pack */
+
+		struct uprobes_state uprobes_state;      /*   848     8 */
+		struct work_struct async_put_work;       /*   856    32 */
+	};                                               /*     0   888 */
+
+	/* XXX last struct has 2 holes */
+	struct {
+		struct vm_area_struct *    mmap;                 /*     0     8 */
+		struct rb_root             mm_rb;                /*     8     8 */
+		rwlock_t                   mm_rb_lock;           /*    16     8 */
+		u64                        vmacache_seqnum;      /*    24     8 */
+		unsigned long              (*get_unmapped_area)(struct file *, unsigned long, unsigned long, unsigned long, unsigned long); /*    32     8 */
+		unsigned long              mmap_base;            /*    40     8 */
+		unsigned long              mmap_legacy_base;     /*    48     8 */
+		unsigned long              task_size;            /*    56     8 */
+		unsigned long              highest_vm_end;       /*    64     8 */
+		pgd_t *                    pgd;                  /*    72     8 */
+		atomic_t                   mm_users;             /*    80     4 */
+		atomic_t                   mm_count;             /*    84     4 */
+		atomic_long_t              pgtables_bytes;       /*    88     8 */
+		int                        map_count;            /*    96     4 */
+		spinlock_t                 page_table_lock;      /*   100     4 */
+		struct rw_semaphore        mmap_sem;             /*   104    56 */
+		struct list_head           mmlist;               /*   160    16 */
+		unsigned long              hiwater_rss;          /*   176     8 */
+		unsigned long              hiwater_vm;           /*   184     8 */
+		unsigned long              total_vm;             /*   192     8 */
+		unsigned long              locked_vm;            /*   200     8 */
+		unsigned long              pinned_vm;            /*   208     8 */
+		unsigned long              data_vm;              /*   216     8 */
+		unsigned long              exec_vm;              /*   224     8 */
+		unsigned long              stack_vm;             /*   232     8 */
+		unsigned long              def_flags;            /*   240     8 */
+		spinlock_t                 arg_lock;             /*   248     4 */
+
+		/* XXX 4 bytes hole, try to pack */
+
+		unsigned long              start_code;           /*   256     8 */
+		unsigned long              end_code;             /*   264     8 */
+		unsigned long              start_data;           /*   272     8 */
+		unsigned long              end_data;             /*   280     8 */
+		unsigned long              start_brk;            /*   288     8 */
+		unsigned long              brk;                  /*   296     8 */
+		unsigned long              start_stack;          /*   304     8 */
+		unsigned long              arg_start;            /*   312     8 */
+		unsigned long              arg_end;              /*   320     8 */
+		unsigned long              env_start;            /*   328     8 */
+		unsigned long              env_end;              /*   336     8 */
+		unsigned long              saved_auxv[46];       /*   344   368 */
+		struct mm_rss_stat         rss_stat;             /*   712    32 */
+		struct linux_binfmt *      binfmt;               /*   744     8 */
+		mm_context_t               context;              /*   752    24 */
+		unsigned long              flags;                /*   776     8 */
+		struct core_state *        core_state;           /*   784     8 */
+		atomic_t                   membarrier_state;     /*   792     4 */
+		spinlock_t                 ioctx_lock;           /*   796     4 */
+		struct kioctx_table *      ioctx_table;          /*   800     8 */
+		struct task_struct *       owner;                /*   808     8 */
+		struct user_namespace *    user_ns;              /*   816     8 */
+		struct file *              exe_file;             /*   824     8 */
+		pgtable_t                  pmd_huge_pte;         /*   832     8 */
+		atomic_t                   tlb_flush_pending;    /*   840     4 */
+
+		/* XXX 4 bytes hole, try to pack */
+
+		struct uprobes_state       uprobes_state;        /*   848     8 */
+		struct work_struct         async_put_work;       /*   856    32 */
+
+		/* size: 888, cachelines: 14, members: 54 */
+		/* sum members: 880, holes: 2, sum holes: 8 */
+		/* last cacheline: 56 bytes */
+	};
+
+
+	unsigned long              cpu_bitmap[];         /*   888     0 */
+
+	/* size: 888, cachelines: 14, members: 2 */
+	/* member types with holes: 1, total: 2 */
+	/* last cacheline: 56 bytes */
+};
+

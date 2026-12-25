@@ -1,0 +1,28 @@
+struct pipe_inode_info {
+	struct mutex               mutex;                /*     0    48 */
+	wait_queue_head_t          wait;                 /*    48    24 */
+	/* --- cacheline 1 boundary (64 bytes) was 8 bytes ago --- */
+	unsigned int               nrbufs;               /*    72     4 */
+	unsigned int               curbuf;               /*    76     4 */
+	unsigned int               buffers;              /*    80     4 */
+	unsigned int               readers;              /*    84     4 */
+	unsigned int               writers;              /*    88     4 */
+	unsigned int               files;                /*    92     4 */
+	unsigned int               waiting_writers;      /*    96     4 */
+	unsigned int               r_counter;            /*   100     4 */
+	unsigned int               w_counter;            /*   104     4 */
+
+	/* XXX 4 bytes hole, try to pack */
+
+	struct page *              tmp_page;             /*   112     8 */
+	struct fasync_struct *     fasync_readers;       /*   120     8 */
+	/* --- cacheline 2 boundary (128 bytes) --- */
+	struct fasync_struct *     fasync_writers;       /*   128     8 */
+	struct pipe_buffer *       bufs;                 /*   136     8 */
+	struct user_struct *       user;                 /*   144     8 */
+
+	/* size: 152, cachelines: 3, members: 16 */
+	/* sum members: 148, holes: 1, sum holes: 4 */
+	/* last cacheline: 24 bytes */
+};
+
