@@ -5,7 +5,7 @@
 # failed attempt into an instant reboot. This loop treats a reboot as a retry:
 # push the payload, run it, wait for the device to come back, go again.
 #
-# Usage: scripts/root-z3q.sh <serial> <preload.so> [max_tries]
+# Usage: scripts/root-z3s.sh <serial> <preload.so> [max_tries]
 set -u
 SERIAL=${1:?serial required}
 PRELOAD=${2:?preload.so path required}
