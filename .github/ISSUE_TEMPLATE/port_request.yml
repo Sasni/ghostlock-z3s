@@ -1,0 +1,154 @@
+name: Port request
+description: Request a GhostLock (CVE-2026-43499) port for another Samsung device / build
+title: "Port request: <Device> (<model>) kernel <kernel version>"
+labels: ["port request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest. GhostLock is build-specific: a port needs the exact
+        firmware build, the matching kernel source and the device config.
+        Please fill in everything you can - fields marked with * are required.
+  - type: input
+    id: device
+    attributes:
+      label: Device (marketing name) *
+      placeholder: e.g. Galaxy A23 4G
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model *
+      placeholder: e.g. SM-A235F
+    validations:
+      required: true
+  - type: input
+    id: codename
+    attributes:
+      label: Codename (ro.product.device)
+      placeholder: e.g. a23
+    validations:
+      required: false
+  - type: input
+    id: soc
+    attributes:
+      label: SoC *
+      placeholder: e.g. Snapdragon 680 (SM6225) / Exynos 990
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android / One UI *
+      placeholder: e.g. Android 14 / One UI 6.1
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Build number (ro.build.display.id) *
+      placeholder: e.g. UP1A.231005.007.A235FXXSEEZB1
+    validations:
+      required: true
+  - type: input
+    id: kernel
+    attributes:
+      label: Kernel (uname -a or uname -r) *
+      placeholder: e.g. 4.19.157-perf-28692735-abA235FXXSEEZB1
+    validations:
+      required: true
+  - type: input
+    id: security_patch
+    attributes:
+      label: Security patch (ro.build.version.security_patch) *
+      placeholder: e.g. 2026-02-05
+    validations:
+      required: true
+  - type: input
+    id: page_size
+    attributes:
+      label: Page size (getconf PAGE_SIZE)
+      placeholder: e.g. 4096
+    validations:
+      required: false
+  - type: dropdown
+    id: bootloader
+    attributes:
+      label: Bootloader state *
+      options:
+        - Locked
+        - Unlocked
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: knox
+    attributes:
+      label: Knox version (optional)
+      placeholder: e.g. 3.10
+    validations:
+      required: false
+  - type: dropdown
+    id: selinux
+    attributes:
+      label: SELinux (getenforce)
+      options:
+        - Enforcing
+        - Permissive
+        - Unknown
+    validations:
+      required: false
+  - type: dropdown
+    id: adb
+    attributes:
+      label: ADB available on the device?
+      description: Can the phone boot to Android and accept adb shell?
+      options:
+        - "Yes - adb shell works"
+        - "No - device does not boot / ADB unavailable"
+    validations:
+      required: true
+  - type: checkboxes
+    id: files
+    attributes:
+      label: What can you provide?
+      options:
+        - label: boot.img from the matching AP firmware
+        - label: /proc/config.gz (if readable)
+        - label: Link to the exact firmware download
+        - label: Link to the matching Samsung OSRC kernel source (opensource.samsung.com)
+  - type: textarea
+    id: adb_output
+    attributes:
+      label: adb shell output
+      description: Paste the output of these commands (one per line)
+      value: |
+        $ getprop ro.product.model
+        $ getprop ro.build.display.id
+        $ getprop ro.build.version.security_patch
+        $ getprop ro.boot.warranty_bit
+        $ getprop ro.boot.flash.locked
+        $ uname -a
+        $ getconf PAGE_SIZE
+        $ getenforce
+        $ ls /proc/device-tree/chosen/ 2>/dev/null
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: other
+    attributes:
+      label: Other requests, links or context
+      description: e.g. previous requests in other repos, what you already tried
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I own this device and I am authorised to test on it.
+          required: true
+        - label: I understand that a failed attempt may reboot the phone (panic_on_oops) and that a port is build-specific.
+          required: true
